@@ -1,0 +1,23 @@
+node_modules/
+.turbo/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# SQLite-filer for lokal utvikling
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Agent- og harnessfiler som er lokale
+.claude/settings.local.json
+.playwright-mcp/
+
+# Workshop-stillas, se workshop/spec.md og workshop/plan.md
+/SPEC.md
+/PLAN.md
