@@ -120,6 +120,14 @@ export function savePersonImage(db: Executor, personId: string, imageData: Buffe
     .run();
 }
 
+export function findPersonImage(db: Executor, personId: string): { imageData: Buffer; contentType: string } | undefined {
+  return db
+    .select({ imageData: personImages.imageData, contentType: personImages.contentType })
+    .from(personImages)
+    .where(eq(personImages.personId, personId))
+    .get();
+}
+
 export function deletePersonImage(db: Executor, personId: string): void {
   db.delete(personImages).where(eq(personImages.personId, personId)).run();
 }

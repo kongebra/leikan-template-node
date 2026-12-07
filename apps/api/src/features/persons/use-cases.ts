@@ -6,6 +6,7 @@ import {
   deletePerson as removePerson,
   deletePersonImage as removePersonImage,
   findPerson,
+  findPersonImage,
   insertPerson,
   listPersons,
   savePerson,
@@ -61,6 +62,14 @@ export async function uploadPersonImage(
     savePerson(tx, person);
   });
   return ok();
+}
+
+export function getPersonImage(db: Db, personId: string): Result<{ data: Buffer; contentType: string }> {
+  if (!findPerson(db, personId)) return fail(PersonErrors.NotFound);
+
+  const image = findPersonImage(db, personId);
+  if (!image) return fail(PersonErrors.ImageNotFound);
+  return ok({ data: image.imageData, contentType: image.contentType });
 }
 
 export function deletePersonImage(db: Db, personId: string): Result {

@@ -10,6 +10,7 @@ import {
   deletePerson,
   deletePersonImage,
   getPersonById,
+  getPersonImage,
   getPersons,
   updatePerson,
   uploadPersonImage,
@@ -39,6 +40,16 @@ export function personRoutes(db: Db, imageProcessor: ImageProcessor) {
     .delete(idSegment, (c) => {
       const result = deletePerson(db, idParam(c));
       return result.ok ? noContent(c) : errorProblem(c, result.error);
+    })
+
+    // no-cache gjør at et nytt bilde vises med en gang, selv om adressen er den samme
+    .get(`${idSegment}/image`, (c) => {
+      const result = getPersonImage(db, idParam(c));
+      if (!result.ok) return errorProblem(c, result.error);
+      return c.body(new Uint8Array(result.value.data), 200, {
+        "Content-Type": result.value.contentType,
+        "Cache-Control": "no-cache",
+      });
     })
 
     // Laster opp profilbilde for en person

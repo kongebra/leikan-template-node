@@ -135,4 +135,36 @@ describe("persons API", () => {
     expect((await (await client.get(`/api/v1/persons/${id}`)).json()).hasProfileImage).toBe(false);
     expect(db.select().from(personImages).all()).toHaveLength(0);
   });
+
+  it("GET_image_returnerer_bildet_som_webp", async () => {
+    const id = await client.create("/api/v1/persons", { firstName: "Ola", lastName: "Nordmann" });
+    const png = await sharp({ create: { width: 10, height: 10, channels: 3, background: "red" } }).png().toBuffer();
+    const form = new FormData();
+    form.append("image", new Blob([new Uint8Array(png)]), "ola.png");
+    await client.request(`/api/v1/persons/${id}/image`, { method: "PUT", body: form });
+
+    const response = await client.get(`/api/v1/persons/${id}/image`);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/webp");
+    expect(response.headers.get("cache-control")).toBe("no-cache");
+    const metadata = await sharp(Buffer.from(await response.arrayBuffer())).metadata();
+    expect(metadata.format).toBe("webp");
+  });
+
+  it("GET_image_uten_bilde_returnerer_404", async () => {
+    const id = await client.create("/api/v1/persons", { firstName: "Ola", lastName: "Nordmann" });
+
+    const response = await client.get(`/api/v1/persons/${id}/image`);
+
+    expect(response.status).toBe(404);
+    expect((await response.json()).title).toBe("Person.ImageNotFound");
+  });
+
+  it("GET_image_for_person_som_ikke_finnes_returnerer_404", async () => {
+    const response = await client.get(`/api/v1/persons/${crypto.randomUUID()}/image`);
+
+    expect(response.status).toBe(404);
+    expect((await response.json()).title).toBe("Person.NotFound");
+  });
 });
