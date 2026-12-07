@@ -13,10 +13,11 @@ Gjør dem hjemme, minst tre dager før workshopen.
 Står du fast, spør fasilitator.
 Har ikke oppsettet ditt virket, sitt sammen med sidemann.
 Sjekk «Feilsøking» i [README.md](../README.md#feilsøking) først.
-Står du fast på en oppgave, se de ferdige eksemplene i [examples/](../examples/).
+Står du fast på en oppgave, se de ferdige eksemplene i [examples/](../examples/), helst etter at du har prøvd selv.
 
-Agenten får ikke lese secrets i repoet.
-Blir den nektet å lese en fil, er det med vilje, se [`hooks.json`](hooks.md).
+Claude Code er satt opp til å nekte å lese secrets-filer i repoet.
+Blir den nektet å lese en fil, er det med vilje, se [`hooks.md`](hooks.md).
+Regelen stopper vanlig lesing, men er ingen sikkerhetsgrense, og Copilot har ingen tilsvarende regel.
 
 Fasilitator tar ikke lange samtaler under oppgavene.
 Det du lurer på, noterer vi og tar etterpå.
@@ -61,7 +62,7 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 
 | # | Modul | Kortet | Ferdig når |
 |---|---|---|---|
-| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet og under 200 linjer, og du kan forklare storyen din. |
+| 1 | [`AGENTS.md`](agents.md) | To og to: kjør `/init`, commit fila urørt som `AGENTS.md`, og velg en story. Spør agenten hva den lette lengst etter og hva den gjettet på, og rett fila etter det. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet, og du kan peke på to linjer som svarer på det agenten lette etter eller gjettet på. |
 | 2 | [`SPEC.md`](spec.md) | La agenten intervjue deg om storyen, og skriv `SPEC.md`. | Hvert akseptkriterium kan svares ja eller nei, og specen har ingen implementasjonssteg. |
 | 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
 | 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første slice bygger, og sjekken fra planen er kjørt. |

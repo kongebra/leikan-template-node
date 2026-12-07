@@ -9,31 +9,39 @@ Agenten lærer deg domenet, og fila vokser mens du lærer.
 
 **Start**
 
+Sett dere to og to.
+Har dere ulik erfaring, la den minst erfarne styre tastaturet.
+
 1. Start en fersk sesjon og kjør `/init`.
    I Claude Code lager `/init` en `CLAUDE.md`.
-   Gi fila nytt navn til `AGENTS.md`, og commit den urørt.
+   I Copilot (VS Code 1.109 eller nyere, og Copilot CLI) lager `/init` en `.github/copilot-instructions.md`.
+   Flytt fila til rota som `AGENTS.md`, og commit den urørt.
    Da viser `git diff` senere hva du har endret.
-2. Les hver linje og spør: trenger vi dette?
-   Kutt det agenten finner selv, som mappestrukturen.
-   Kutt generelle råd som «skriv ren kode», og det som bare gjelder ett verktøy.
-   Behold, eller legg til:
-   - eksakte kommandoer for bygg og test, og hva de krever, for eksempel at `npm install` må være kjørt og at portene 3000 og 5080 må være ledige
-   - en sti til kode som viser mønsteret, for eksempel «nye endepunkter: følg `apps/api/src/features/persons/`»
-   - grenser og feller agenten ellers må gjette, som hvor feil håndteres og hvordan migrasjoner lages
-   - regler som bare gjelder én oppgave, skrevet som «når du endrer X, ...»
-3. Velg en story fra [docs/backlog.md](../docs/backlog.md).
+2. Velg en story fra [docs/backlog.md](../docs/backlog.md).
    Er det første gang med en kodeagent, velg en story merket *(liten)*.
    Den tar du med deg resten av workshopen.
    La agenten lære deg domenet og vise hvor storyen treffer koden.
    Ikke bygg ennå, det gjør vi i [`PLAN.md`](plan.md).
-4. Legg inn det du måtte forklare agenten, og det den brukte lang tid på å finne.
-   Start en fersk sesjon og spør om noe i storyen din.
-   Klarer agenten seg?
+3. Spør agenten: «Hva lette du lengst etter, og hva måtte du gjette på?»
+   Du kan ikke vite hva agenten bommer på i et repo du ikke kjenner, men agenten vet hvor den lette og hvor den antok noe.
+   Se også etter kommandoer som feilet, mange søk etter det samme, og ord som «antagelig».
+   Noter det du selv måtte slå opp for å forstå storyen.
+4. Rett fila.
+   For hver linje: kunne agenten funnet dette ved å lese koden, og ville den faktisk lett etter det?
+   Er svaret ja på begge, kutt linja.
+   Kutt generelle råd som «skriv ren kode», og det som bare gjelder ett verktøy.
+   Legg til svarene fra steg 3, for eksempel:
+   - eksakte kommandoer for bygg og test, og hva de krever, for eksempel at `npm install` må være kjørt og at portene 3000 og 5080 må være ledige
+   - en sti til kode som viser mønsteret, for eksempel «nye endepunkter: følg `apps/api/src/features/persons/`»
+   - grenser og feller agenten ellers må gjette, som hvor feil håndteres og hvordan migrasjoner lages
+   - regler som bare gjelder én oppgave, skrevet som «når du endrer X, ...»
+5. Vis naboen `git diff`.
+   Forklar ett kutt og én ny linje, og hvorfor.
+
+Se på [examples/AGENTS.eksempel.md](../examples/AGENTS.eksempel.md) etter at dere har prøvd, ikke før.
 
 **Utforsk**
 
-- For hver linje: gjør agenten feil uten den?
-  Hvis ikke, kutt den.
 - Lengden i seg selv koster lite.
   Det som koster, er linjer som sender agenten feil vei eller får den til å gjøre ekstra arbeid.
   En studie fra ETH Zürich ([arXiv:2602.11988](https://arxiv.org/abs/2602.11988)) fant at oversikter over repoet ikke hjalp agenten.
@@ -41,9 +49,11 @@ Agenten lærer deg domenet, og fila vokser mens du lærer.
 - Det CI, analyzere eller hooks kan håndheve, trenger ikke stå her.
   Skriv heller hvilken sjekk agenten skal kjøre.
 - Anthropic anbefaler under 200 linjer.
-  Utfordringen i dag er under 100, så du må velge hva som er viktigst.
-  Ingen studie har målt hvor mange linjer som er best, men store prosjekter som uv og claude-code klarer seg med 40-50.
+  Ingen studie har målt hvor mange linjer som er best.
+  Av 33 kjente open source-prosjekter har halvparten under 100 linjer, og uv og claude-code klarer seg med 40-50.
+  Tell ikke linjer, men sørg for at hver linje kan begrunnes.
 - Repoet har allerede en `AGENTS.md` i `apps/web`, som lastes når agenten leser filer der.
+  Blokken øverst skriver Next.js selv, og `next dev` legger den inn igjen. La den stå.
   Det som står der, trenger ikke stå i rota.
 - Mye som bare gjelder én del av repoet, kan ligge i en egen `AGENTS.md` i den mappa.
   Claude Code, opencode og Copilot i VS Code laster den når de leser filer der.
@@ -67,6 +77,9 @@ Du trenger dem i [`SKILL.md`](skill.md).
 **Ferdig tidlig**
 
 - Hjelp sidemann, særlig den som er ny i verktøyet.
+- Ta en ny story, og se om fila di holder.
+- Be en fersk subagent lese `AGENTS.md` og koden, og stille de to spørsmålene om hver linje.
+  Ber den deg kutte noe, eller fant den noe som mangler?
 - Kjør `/init` med en annen modell du har tilgang til (`/model`) i en fersk klone av templaten, så den ikke ser fila di.
   Sammenlign med det første utkastet.
 - Flytt det som gjelder alle prosjektene dine til din personlige instruksfil.
@@ -78,10 +91,10 @@ Du trenger dem i [`SKILL.md`](skill.md).
 - Se hva auto memory har skrevet om deg (gjelder Claude Code).
 - Jobber du i store repoer: les [Claude Code i store kodebaser](https://code.claude.com/docs/en/large-codebases).
 
-**Ferdig når:** `AGENTS.md` er committet, under 200 linjer, og du kan forklare storyen din.
+**Ferdig når:** `AGENTS.md` er committet, og du kan peke på to linjer som svarer på det agenten lette etter eller gjettet på.
 
 **Recap:**
 
-1. Hva kuttet du fra `/init`, og hvorfor?
-2. Hva lærte agenten deg om domenet som du la inn i fila?
-3. Hva gjør du første dag på et nytt prosjekt?
+1. Hvilken linje i fila di svarer på noe agenten lette etter eller gjettet på?
+2. Hvilken linje burde heller vært en sjekk i CI eller en hook?
+3. Hva gjør du første dag hos en kunde når det allerede finnes en `AGENTS.md`?

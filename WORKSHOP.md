@@ -158,14 +158,14 @@ Tabellen er sjekket mot dokumentasjonen til hver harness 1. desember 2026.
 
 | Begrep | Claude Code | Codex CLI | GitHub Copilot | pi |
 |---|---|---|---|---|
-| Instrukser | `AGENTS.md` fra 2.1.281, ellers `CLAUDE.md` med `@AGENTS.md` | `AGENTS.md` | `.github/copilot-instructions.md`, `AGENTS.md` | `AGENTS.md` |
+| Instrukser | `AGENTS.md` fra 2.1.277 (2.1.281 via Bedrock, Vertex, Foundry eller gateway), ellers `CLAUDE.md` med `@AGENTS.md` | `AGENTS.md` | `.github/copilot-instructions.md`, `AGENTS.md` | `AGENTS.md` |
 | Planlegging | Plan mode, `Shift+Tab` | `/plan` | Plan-agent og plan mode | Extension |
 | Skills | `.claude/skills/` | `.agents/skills/` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | Skills |
 | Hooks | `.claude/settings.json` | `hooks.json` eller `config.toml` | `.github/hooks/*.json`; CLI leser også hooks i `.claude/settings.json` | TypeScript-extensions |
 | Subagenter | Naturlig språk eller `.claude/agents/` | `.codex/agents/` | Naturlig språk («bruk en subagent») eller `.github/agents/*.agent.md`; CLI også `/fleet` | Extension eller flere prosesser |
 | Deny-regler | `permissions.deny` i `.claude/settings.json` | `.rules`-filer med `forbidden` for kommandoer; `permissions.filesystem.deny_read` for filer, satt av admin | CLI: `--deny-tool`, for eksempel `shell(git push)`; ingen regel for å nekte lesing | Ingen innebygd; `--exclude-tools` eller en extension |
 | MCP | `claude mcp`, `.mcp.json` | `codex mcp`, `[mcp_servers]` i `.codex/config.toml` | CLI: `/mcp`, `~/.copilot/mcp-config.json` | `pi mcp add`, `.pi/mcp.json` |
-| Slash-kommandoer `/init`, `/context`, `/insights` | Alle tre finnes | `/init`; ikke `/context` eller `/insights` | CLI: `/init` og `/context`; `/chronicle` er nærmest `/insights` | Ingen av dem |
+| Slash-kommandoer `/init`, `/context`, `/insights` | Alle tre finnes | `/init`; ikke `/context` eller `/insights` | `/init` i VS Code (1.109+) og CLI; CLI har også `/context`, og `/chronicle` er nærmest `/insights` | Ingen av dem |
 | Worktrees | `git worktree add`, eller `claude --worktree` med `worktree.baseRef: "head"` | `codex --worktree` eller `/worktree` (detached HEAD, lag en branch før du merger), eller `git worktree` | `git worktree` | `git worktree` |
 
 ## Vokabular
