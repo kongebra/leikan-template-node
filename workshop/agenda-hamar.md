@@ -63,7 +63,7 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 | # | Modul | Kortet | Ferdig når |
 |---|---|---|---|
 | 1 | [`AGENTS.md`](agents.md) | To og to: kjør `/init`, commit fila urørt som `AGENTS.md`, og velg en story. Spør agenten hva den lette lengst etter og hva den gjettet på, og rett fila etter det. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet, og du kan peke på to linjer som svarer på det agenten lette etter eller gjettet på. |
-| 2 | [`SPEC.md`](spec.md) | La agenten intervjue deg om storyen, og skriv `SPEC.md`. | Hvert akseptkriterium kan svares ja eller nei, og specen har ingen implementasjonssteg. |
+| 2 | [`SPEC.md`](spec.md) | To og to: la agenten intervjue deg om storyen, med sidemannen som produkteier, og skriv `SPEC.md`. | Du kan peke på to valg fra intervjuet og si hvorfor du valgte dem, og specen har ingen implementasjonssteg. |
 | 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
 | 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første slice bygger, og sjekken fra planen er kjørt. |
 | 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, kopier skillen `pr-beskrivelse` fra `examples/`, og lag en draft-PR med den. | Funnene er fulgt opp, og draft-PR-en er laget med skillen og har kriteriene med bevis. |

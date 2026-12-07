@@ -18,7 +18,6 @@ Derfor skriver vi to dokumenter, i to omganger.
 |---|---|---|
 | Svarer på | Hva systemet gjør, og hvorfor | Stegene agenten tar |
 | Skrevet for | En reviewer | Agenten som implementerer |
-| Levetid | Stabil | Kastes etter bruk |
 | Nivå | Krav som kan sjekkes | Filer og steg |
 
 Står det filnavn og steg i specen, hører det hjemme i planen.
@@ -31,9 +30,12 @@ Det kan være en idé, en user story, eller en oppgave fra et system som Azure D
 Her bruker vi en story fra backlogen.
 
 Før agenten skriver noe, bør den intervjue deg.
-Det kalles grilling.
 Agenten stiller spørsmål om det du ikke har tenkt på, og du svarer.
 Specen blir bedre fordi hullene dukker opp før de står på papir.
+
+Mange kaller det *grilling*, etter skillen `grill-me` fra Matt Pocock.
+Ideen er gammel: «No-one knows exactly what they want», skrev Thomas og Hunt i The Pragmatic Programmer.
+Det nye er at det er agenten som spør.
 
 ## Spec
 
@@ -47,6 +49,8 @@ Den skal ha:
 - **Åpne spørsmål:** det du ikke vet ennå.
 
 Den skal ikke ha implementasjonssteg.
+Det klienten ser, er spec: statuskode, feilmelding, skjermtekst, synlig etikett og tastaturoppførsel.
+Hvordan det bygges, er plan: klasser, filer, validatorer, indekser, aria-attributter, biblioteker og migreringer.
 Et akseptkriterium kan sjekkes når en annen kan svare ja eller nei ved å kjøre en kommando, kjøre en test eller klikke seg gjennom.
 
 | Kan ikke sjekkes | Kan sjekkes |
@@ -57,60 +61,85 @@ Et akseptkriterium kan sjekkes når en annen kan svare ja eller nei ved å kjør
 
 ## Hvor specen bor
 
-`SPEC.md` og `PLAN.md` er stillas for økten.
-Du legger dem i rota av repoet, og git ignorerer dem (se `.gitignore`).
-Grunnen er at kontrakten ikke skal bo i en fil som blir liggende i repoet og bli gammel.
+Det finnes ingen fasit, så avtal det per prosjekt.
 
-- **Work itemet** er kontrakten.
-  Akseptkriteriene ligger der.
-- **PR-beskrivelsen** har et kort sammendrag, akseptkriteriene som sjekkliste med bevis (testnavn eller kommando), og en lenke til work itemet.
-- **Bare et hvorfor som ikke er opplagt**, for eksempel et valg mellom to løsninger, hører hjemme i en ADR eller et datert designnotat.
+- **Commit:** teamet reviewer og vedlikeholder specen, som i GitHub spec-kit, OpenSpec og Kiro.
+- **Som oppgave:** specen blir en issue i trackeren, som i mattpocock/skills.
+- **Engangsfil:** du bygger fra den og kaster den etterpå.
 
-Når specen er godkjent, kopierer du akseptkriteriene til work itemet.
-I workshopen finnes det ingen tracker.
-Storyen i [docs/backlog.md](../docs/backlog.md) er work itemet.
+Uansett havner akseptkriteriene i work itemet og i PR-beskrivelsen.
+PR-beskrivelsen har et kort sammendrag, akseptkriteriene som sjekkliste med bevis (testnavn eller kommando), og en lenke til work itemet.
+Et hvorfor som ikke er opplagt, for eksempel et valg mellom to løsninger, hører hjemme i en ADR eller et datert designnotat.
+
+I workshopen bruker vi engangsfil.
+`SPEC.md` og `PLAN.md` ligger i rota, og git ignorerer dem allerede (se `.gitignore`).
+Det finnes ingen tracker, så storyen i [docs/backlog.md](../docs/backlog.md) er work itemet.
 PR-formatet bruker du i [`SUBAGENTS.md`](subagents.md).
 
 ## Oppgave
 
 **Start**
 
-1. Start en fersk sesjon.
-   Gi agenten storyen din.
-2. Be agenten intervjue deg om storyen, ett spørsmål om gangen, før den skriver noe.
-   Be den lese koden der storyen treffer, så spørsmålene bygger på det som faktisk finnes.
-   Spør agenten om noe ingen kan svare på, fordi produkteieren er borte?
-   Svar med din beste vurdering, og før det opp som et åpent spørsmål i specen.
-   Se [examples/SPEC.eksempel.md](../examples/SPEC.eksempel.md).
-3. Be agenten skrive `SPEC.md` fra intervjuet, med bakgrunn, akseptkriterier, ikke-mål og åpne spørsmål.
-   Ingen implementasjonssteg.
+Fortsett to og to.
+Hver har sin egen story, og sidemannen er produkteieren din.
+
+1. Start en fersk sesjon, eller en ny chat i Copilot.
+   Gi agenten storyen din, og be den intervjue deg før den skriver noe:
+
+   ```text
+   Les storyen under og koden den treffer.
+   Intervju meg til du kan skrive specen, ett spørsmål om gangen.
+   Bruk 1-3-1: ett problem, tre alternativer, én anbefaling.
+   Fakta finner du selv. Beslutningene er mine.
+   Ikke skriv noe før jeg sier fra.
+   ```
+
+   1-3-1 er en kjent ledelsesteknikk: ett problem, tre løsninger, én anbefaling.
+   Det er lettere å velge mellom forslag enn å finne opp et svar i et domene du ikke kjenner.
+   Velger du anbefalingen, vit hvorfor.
+
+2. Vet du ikke svaret, kan sidemann svare som produkteier.
+   Hen leser storyen din og svarer ut fra den, med en grunn.
+   Ingen får svare «du bestemmer» eller bare «ta anbefalt».
+   Vet ingen av dere svaret, skriv beste gjetning som et åpent spørsmål, for eksempel «Antar innlogget admin».
+   Stopp etter 5-8 spørsmål, eller når du har svar på det som betyr noe.
+3. Be agenten skrive specen i `SPEC.md` fra svarene, med bakgrunn, akseptkriterier, ikke-mål og åpne spørsmål.
+   Be den merke hver antagelse med `[ANTATT]`, og liste dem under åpne spørsmål.
 4. Les specen som en reviewer.
-   Kutt filnavn og steg.
-   Kan du sjekke hvert akseptkriterium?
+   Det klienten ser, er spec. Hvordan det bygges, er plan.
+   Står det en klasse, en fil, en validator, en indeks eller et aria-attributt, flytt det ut.
+   Kan hvert akseptkriterium svares ja eller nei med en kommando, en test eller et klikk?
+   Frontend har ingen tester i repoet, så et klikk med beskrevne steg er en gyldig sjekk.
+
+Se på [examples/SPEC.eksempel.md](../examples/SPEC.eksempel.md) etter at dere har prøvd, ikke før.
 
 **Utforsk**
 
-- Hvilket spørsmål i intervjuet endret specen mest?
-- Be agenten gjøre hvert akseptkriterium om til noe den kan kjøre.
-  Hvilke ble ikke sjekkbare?
-- Hva er et ikke-mål som en annen ville tatt for gitt?
+- Spør agenten: «Hva ville du bygget i tillegg, om ingen stoppet deg?»
+  Svaret er ikke-målene dine.
+- Spør om det ingen tenker på: sikkerhet, data og migrering.
 - Vil du ha mer struktur på intervjuet, finnes det ferdige skills: `grill-me` fra [mattpocock/skills](https://github.com/mattpocock/skills), `brainstorming` fra [obra/superpowers](https://github.com/obra/superpowers) og `egm-brainstorm` fra [Elephant Goldfish Model](https://egm.dev/).
   Les skillen før du bruker den.
+  Vi bruker vanlig prompt i dag, slik at alle får samme utgangspunkt.
+- Har du superpowers installert, kan `brainstorming` starte av seg selv.
+  Den skriver specen til `docs/superpowers/specs/` og committer den.
+  Be den skrive til `SPEC.md` i stedet, eller kjør den og sammenlign med vanlig prompt.
+  `grill-me` starter bare når du skriver `/grill-me`.
 
 **Ferdig tidlig**
 
 - Hjelp sidemann.
+- Skriv kriteriene som tester som feiler mot dagens kode.
+  Det er broen til test først i [`PLAN.md`](plan.md).
 - Skriv en spec for samme story uten intervju, i en ny fersk sesjon.
   Legg dem side om side.
   Hva mangler i den uten intervju?
-- Gi specen til sidemann.
-  Be hen finne ett akseptkriterium som ikke kan sjekkes.
-- Prøv en av grilling-skillene over, og sammenlign spørsmålene med de agenten stilte på egen hånd.
+- Prøv en av intervju-skillene over, og sammenlign spørsmålene med de agenten stilte på egen hånd.
 
-**Ferdig når:** `SPEC.md` finnes i rota, hvert akseptkriterium kan svares ja eller nei med en kommando, en test eller et klikk, og specen har ingen implementasjonssteg.
+**Ferdig når:** `SPEC.md` finnes i rota, og du kan peke på to valg fra intervjuet som ikke stod i storyen, og si hvorfor du valgte dem.
 
 **Recap:**
 
-1. Hvilket spørsmål i intervjuet endret specen mest?
-2. Hvilket akseptkriterium var vanskeligst å gjøre sjekkbart?
-3. Hva stod i utkastet ditt som hørte hjemme i planen?
+1. Hvilket svar fra intervjuet endret specen mest?
+2. Hvilket åpent spørsmål ville du ventet på en ekte produkteier for, og hvor skriver du ned svaret?
+3. Hvilket kriterium skrev agenten som ingen ba om?
