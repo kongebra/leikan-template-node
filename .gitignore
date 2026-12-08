@@ -19,5 +19,5 @@ coverage/
 .playwright-mcp/
 
 # Workshop-stillas, se workshop/spec.md og workshop/plan.md
-/SPEC.md
-/PLAN.md
+/SPEC*.md
+/PLAN*.md

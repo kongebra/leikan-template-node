@@ -72,7 +72,7 @@ PR-beskrivelsen har et kort sammendrag, akseptkriteriene som sjekkliste med bevi
 Et hvorfor som ikke er opplagt, for eksempel et valg mellom to løsninger, hører hjemme i en ADR eller et datert designnotat.
 
 I workshopen bruker vi engangsfil.
-`SPEC.md` og `PLAN.md` ligger i rota, og git ignorerer dem allerede (se `.gitignore`).
+`SPEC.md` og `PLAN.md` ligger i rota, og git ignorerer dem allerede (se `.gitignore`). Tar du flere stories, bruk `SPEC-<nr>.md` og `PLAN-<nr>.md`. Git ignorerer dem også.
 Det finnes ingen tracker, så storyen i [docs/backlog.md](../docs/backlog.md) er work itemet.
 PR-formatet bruker du i [`SUBAGENTS.md`](subagents.md).
 
@@ -103,7 +103,7 @@ Hver har sin egen story, og sidemannen er produkteieren din.
    Ingen får svare «du bestemmer» eller bare «ta anbefalt».
    Vet ingen av dere svaret, skriv beste gjetning som et åpent spørsmål, for eksempel «Antar innlogget admin».
    Stopp etter 5-8 spørsmål, eller når du har svar på det som betyr noe.
-3. Be agenten skrive specen i `SPEC.md` fra svarene, med bakgrunn, akseptkriterier, ikke-mål og åpne spørsmål.
+3. Be agenten skrive specen fra svarene til `SPEC.md` (eller `SPEC-<nr>.md`), med bakgrunn, akseptkriterier, ikke-mål og åpne spørsmål.
    Be den merke hver antagelse med `[ANTATT]`, og liste dem under åpne spørsmål.
 4. Les specen som en reviewer.
    Det klienten ser, er spec. Hvordan det bygges, er plan.
