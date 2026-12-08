@@ -54,16 +54,15 @@ Be hovedagenten starte subagenter som reviewer endringene dine i fersk kontekst,
 Skriv hand-offen selv, se [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
 Ta med review-profilen og diffen den skal se på.
 
-Følg opp funnene.
+Bestem per funn: rett, avvis med én linje, eller svar.
 Lag så PR-en med formatet over, og åpne den som draft.
-La en skill skrive beskrivelsen.
-Har du ikke laget en egen i [`SKILL.md`](skill.md), kopier [examples/skill-pr-beskrivelse.eksempel.md](../examples/skill-pr-beskrivelse.eksempel.md) til `.claude/skills/pr-beskrivelse/SKILL.md` og fjern kommentaren øverst.
-Andre harnesser har egne mapper for skills, se [andre harnesser](../WORKSHOP.md#andre-harnesser).
+En vanlig prompt holder.
 
 **Utforsk**
 
-- La subagenten kjøre på en billigere modell.
-  Legg regelen i din personlige instruksfil.
+- Velg modell til reviewerne bevisst.
+  Kjør samme profil på en rask modell og på den sterkeste du har.
+  Hva skiller funnene?
 - Kjør `/context` før og etter at du delegerer.
   Hva ble igjen i hovedsesjonen?
 - Lag en definert subagent i `.claude/agents/` (gjelder Claude Code).
@@ -72,16 +71,18 @@ Andre harnesser har egne mapper for skills, se [andre harnesser](../WORKSHOP.md#
 - Gjelder Claude Code: `/code-review` og `/security-review`.
   Sammenlign funnene med dine egne profiler.
 - Har du Copilot code review i GitHub: se hva den finner på PR-en etter at subagentene har reviewet.
-- Hentet agenten skillen uten at du skrev `/pr-beskrivelse`?
-  Gjorde den ikke det, er det beskrivelsen i frontmatter som må bli bedre.
-- Tilpass skillen til PR-malen teamet ditt bruker.
 
 **Ferdig tidlig**
 
+- La en skill skrive PR-beskrivelsen.
+  Kopier [examples/skill-pr-beskrivelse.eksempel.md](../examples/skill-pr-beskrivelse.eksempel.md) til `.claude/skills/pr-beskrivelse/SKILL.md` og fjern kommentaren øverst.
+  Andre harnesser har egne mapper for skills, se [andre harnesser](../WORKSHOP.md#andre-harnesser).
+  Hentet agenten skillen uten at du skrev `/pr-beskrivelse`?
+  Gjorde den ikke det, er det beskrivelsen i frontmatter som må bli bedre.
 - Gjør reviewen til en definert subagent eller en skill, og bruk den før hver PR.
 - Kjør en profil til, og se om den finner noe de andre ikke fant.
 
-**Ferdig når:** funnene er fulgt opp, draft-PR-en er laget med en skill, og beskrivelsen har akseptkriteriene med bevis.
+**Ferdig når:** funnene er fulgt opp, draft-PR-en er laget, og beskrivelsen har akseptkriteriene med bevis.
 
 **Recap:**
 

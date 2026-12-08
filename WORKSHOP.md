@@ -103,11 +103,11 @@ Hver modul ligger i en egen fil i [workshop/](workshop/).
 | [`AGENTS.md`](workshop/agents.md) | Instruksene agenten får hver gang |
 | [`SPEC.md`](workshop/spec.md) | Å skrive hva og hvorfor, og skille spec fra plan |
 | [Spec review](workshop/spec-review.md) | Å la subagenter med fersk kontekst finne hull i specen |
-| [`PLAN.md`](workshop/plan.md) | Å planlegge og implementere fra specen, gjerne med parallelle slices |
+| [`PLAN.md`](workshop/plan.md) | Å planlegge og implementere fra specen, i steg med en sjekk for hvert |
 | [`SKILL.md`](workshop/skill.md) | Å gjøre gjentakelser om til noe gjenbrukbart |
 | [`/insights`](workshop/insights.md) | Å lese hvordan du jobber, og gjøre funn om til regler (gjelder Claude Code) |
 | [`hooks.json`](workshop/hooks.md) | Det som aldri skal skje: hooks, deny-regler og sandkasse (deny-øvelsen gjelder Claude Code) |
-| [`SUBAGENTS.md`](workshop/subagents.md) | Å delegere, code review før PR, og en skill som skriver PR-beskrivelsen |
+| [`SUBAGENTS.md`](workshop/subagents.md) | Å delegere, code review før PR, og en PR med kriteriene og beviset |
 | [`SUMMARY.md`](workshop/summary.md) | Å bruke alt, og oppsummere |
 
 Agendaen din bestemmer hvilke moduler du tar, og i hvilken rekkefølge.
@@ -182,7 +182,6 @@ Tabellen er sjekket mot dokumentasjonen til hver harness 1. desember 2026.
 | Elephant | Økta med full kontekst. Den intervjuer deg og skriver specen. |
 | EGM | Elephant Goldfish Model. Mønsteret med elephant og goldfish, og skills med `egm-`-prefiks. |
 | superpowers | Skills fra obra/superpowers for hele flyten, blant annet `brainstorming`. |
-| Parallelle slices | Deler av en plan som ikke har felles filer, så flere subagenter kan implementere samtidig. |
 | Plan mode | Agenten utforsker og planlegger uten å endre filer før du godkjenner. |
 | `AGENTS.md` | Instruksene agenten leser ved oppstart. Kort, sant, gjelder alltid. |
 | Skill | En prompt med navn og beskrivelse som agenten henter når den trengs. |

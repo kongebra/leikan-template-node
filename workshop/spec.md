@@ -67,7 +67,7 @@ Det finnes ingen fasit, så avtal det per prosjekt.
 - **Som oppgave:** specen blir en issue i trackeren, som i mattpocock/skills.
 - **Engangsfil:** du bygger fra den og kaster den etterpå.
 
-Uansett havner akseptkriteriene i work itemet og i PR-beskrivelsen.
+Uansett bør akseptkriteriene havne i work itemet og i PR-beskrivelsen.
 PR-beskrivelsen har et kort sammendrag, akseptkriteriene som sjekkliste med bevis (testnavn eller kommando), og en lenke til work itemet.
 Et hvorfor som ikke er opplagt, for eksempel et valg mellom to løsninger, hører hjemme i en ADR eller et datert designnotat.
 
@@ -98,7 +98,7 @@ Hver har sin egen story, og sidemannen er produkteieren din.
    Det er lettere å velge mellom forslag enn å finne opp et svar i et domene du ikke kjenner.
    Velger du anbefalingen, vit hvorfor.
 
-2. Vet du ikke svaret, kan sidemann svare som produkteier.
+2. Vet du ikke svaret, kan sidemann eller fasilitator svare som produkteier.
    Hen leser storyen din og svarer ut fra den, med en grunn.
    Ingen får svare «du bestemmer» eller bare «ta anbefalt».
    Vet ingen av dere svaret, skriv beste gjetning som et åpent spørsmål, for eksempel «Antar innlogget admin».

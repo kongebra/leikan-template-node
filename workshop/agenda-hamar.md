@@ -31,12 +31,12 @@ Hver modul har kort teori, en oppgave og en recap.
 | 09:00 | Velkommen og flyten fra ende til ende |
 | 09:15 | Modul 1: `AGENTS.md` |
 | 10:05 | Modul 2: `SPEC.md` |
-| 11:05 | Pause |
-| 11:15 | Modul 3: Spec review |
-| 12:15 | Lunsj |
-| 13:00 | Modul 4: `PLAN.md` og implementering |
-| 14:00 | Modul 5: Code review og PR |
-| 14:45 | Landskapet, tips og en setning fra hver |
+| 11:05 | Lunsj |
+| 11:50 | Modul 3: Spec review |
+| 12:50 | Modul 4: `PLAN.md` og implementering |
+| 13:50 | Modul 5: Code review og PR |
+| 14:25 | Skills, landskapet og tips |
+| 14:45 | En setning fra hver |
 | 15:00 | Slutt |
 
 Ta en pause når du trenger det under oppgavene.
@@ -65,8 +65,8 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 | 1 | [`AGENTS.md`](agents.md) | To og to: kjør `/init`, commit fila urørt som `AGENTS.md`, og velg en story. Spør agenten hva den lette lengst etter og hva den gjettet på, og rett fila etter det. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet, og du kan peke på to linjer som svarer på det agenten lette etter eller gjettet på. |
 | 2 | [`SPEC.md`](spec.md) | To og to: la agenten intervjue deg om storyen, med sidemannen som produkteier, og skriv `SPEC.md`. | Du kan peke på to valg fra intervjuet og si hvorfor du valgte dem, og specen har ingen implementasjonssteg. |
 | 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
-| 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første slice bygger, og sjekken fra planen er kjørt. |
-| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, kopier skillen `pr-beskrivelse` fra `examples/`, og lag en draft-PR med den. | Funnene er fulgt opp, og draft-PR-en er laget med skillen og har kriteriene med bevis. |
+| 4 | [`PLAN.md`](plan.md) | Be agenten skrive `PLAN.md` fra specen uten å endre kode, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første steg er bygget, og sjekken fra planen er kjørt. |
+| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, og lag en draft-PR med PR-formatet. | Funnene er fulgt opp, og draft-PR-en har kriteriene med bevis. |
 
 ### Spec og plan er to steg
 
@@ -94,11 +94,11 @@ Har du tid, tilpass den, og les «Utforsk» i [`SKILL.md`](skill.md) for hva som
 4. **Spec review.**
    Teori om elephant og goldfish, og kort 3.
 5. **`PLAN.md` og implementering.**
-   Teori om parallelle slices, og kort 4.
+   Teori om planen og hand-off til implementer, og kort 4.
 6. **Code review og PR.**
-   Teori om review-profiler, PR-format og skills, og kort 5.
-7. **Landskapet og tips.**
-   Se under.
+   Teori om review-profiler og PR-format, og kort 5.
+7. **Skills, landskapet og tips.**
+   Hvordan du gjør stegene gjentakbare, og se under.
 8. **En setning fra hver.**
 
 ## Landskapet
@@ -129,16 +129,17 @@ De er korte tips, og du tar dem på egen hånd.
   Bruk `/compact` når du jobber videre med samme oppgave og konteksten er full.
   Se [`AGENTS.md`](agents.md).
 - **Plan mode:** agenten planlegger uten å endre filer før du godkjenner.
-  Se [`PLAN.md`](plan.md).
+  Vi bruker den ikke i workshopen, for `PLAN.md` er planen du godkjenner.
 - **`security-audit`:** en skill for sikkerhetsgjennomgang fra [Cloudflare](https://github.com/cloudflare/security-audit-skill).
   Den passer som en ekstra review-profil før PR.
   Les skillen og lisensen før du installerer den.
 
-## Hva du sitter igjen med
+## Hva du øver på i morgen
 
-1. Du skriver en spec som en fersk leser kan sjekke koden mot, før agenten bygger noe.
-2. Du bruker subagenter med fersk kontekst til å reviewe både specen og koden.
-3. Du kjenner hele flyten, og du vet hvilke valg du har: EGM, superpowers, mattpocock/skills eller et eget oppsett.
+1. Gjøre oppgaven klar: du eier målet, agenten finner veien.
+2. Bruke subagenter som ekstra hender og ferske øyne.
+3. Fange feilen i specen, før den blir kode.
+4. Jobbe spec-drevet, med eller uten plugins: EGM, superpowers, mattpocock/skills eller et eget oppsett.
 
 ## En setning fra hver
 

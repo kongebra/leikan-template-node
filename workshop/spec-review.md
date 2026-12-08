@@ -2,7 +2,7 @@
 
 **Mål:** du lar subagenter med fersk kontekst finne hull i specen før agenten bygger, og du bestemmer selv hva som endres.
 
-**Du trenger:** en `SPEC.md`, se [`SPEC.md`](spec.md).
+**Du trenger:** din `SPEC.md` i rota fra [modul 2](spec.md).
 Har du ikke en, skriv en kort spec for storyen din først.
 
 **Plass i flyten:** Ingest -> Spec -> **Spec review** -> Plan -> Implement -> Code review -> PR.
@@ -39,26 +39,17 @@ Prosjektet har Apache 2.0-lisens og er «not an officially supported Google prod
 Hver goldfish får én persona: en rolle som leter etter én type feil.
 Samme spec gir helt forskjellige funn fra hver persona.
 
-EGM har disse reviewer-personaene:
+I dag bruker vi tre:
 
 | Persona | Leser | Spør om |
 |---|---|---|
-| Zoom-out | specen og koden | Skeptisk arkitekt. Trengs dette (YAGNI)? Finnes det noe vi kan gjenbruke? |
-| Comprehension | bare specen | Naiv leser. Hvilke begreper er ikke definert? Forstås specen uten noe annet? |
+| Zoom-out | specen og koden | Skeptisk arkitekt. Trengs dette? Finnes det noe vi kan gjenbruke? |
+| Comprehension (forståelse) | bare specen | Naiv leser. Hvilke begreper er ikke definert? Forstås specen uten noe annet? |
 | Design critic | specen og koden | Arkitektur og risiko. Hva kan gå galt? |
-| Structural | specen | Struktur i dokumentet. |
-| Style | specen | Språk og stil. |
-| Inventive catalyst | specen og koden | Finnes det en motsetning vi løser med et kompromiss, når den kunne vært fjernet? |
-| Implementation readiness | planen | Pragmatisk tech lead. Kan noen bygge dette uten å ta designvalg selv? |
-| Codebase details | planen og koden | Stemmer planen med koden, og finnes det noe vi kan gjenbruke? |
 
-Implementation readiness og codebase details hører til planen, ikke specen.
-EGM kjører dem bare på implementasjonsplanen, og en spec skal ikke ha implementasjonssteg.
-Implementation readiness bruker du i [`PLAN.md`](plan.md).
-
-Vi bruker en enklere versjon enn EGM: to eller tre personas, og maks tre runder.
-Start med zoom-out, comprehension og design critic.
 Comprehension får bare `SPEC.md`, for den tester om specen kan forstås alene.
+Den vil spørre om ting andre stories eller koden forklarer.
+Det er ofte en Nit, men noen ganger et begrep specen bør definere.
 
 Slik kan funnene se ut på [eksempelspecen for story 9](../examples/SPEC.eksempel.md):
 
@@ -75,7 +66,11 @@ Hvert funn får en alvorlighetsgrad:
 - **Nit:** liten ting, som språk og rekkefølge.
 
 Nivåene er vår tolkning.
-EGM har sine egne definisjoner i prosjektet.
+EGM bruker de samme navnene.
+
+Goldfish er strenge og merker mye som Major.
+Du trenger ikke være enig.
+Avvis med én linje og gå videre.
 
 En runde går slik:
 
@@ -95,18 +90,16 @@ EGM er strengere: spec er ferdig først etter to rene runder på rad, og taket e
 ## Hand-off til en goldfish
 
 Reglene står i [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
-For en goldfish kan hand-offen se slik ut:
+For en goldfish kan hand-offen se slik ut, samme mal som på sliden:
 
 ```
-Du er en goldfish-reviewer med persona: <persona og hva du ser etter>.
-
-Les SPEC.md i rota og koden den peker til. Les ingenting annet om hvordan
-specen ble til.
-
-Gi tilbake en liste med funn. For hvert funn: alvorlighetsgrad (Blocker,
-Major eller Nit), hvor i specen det gjelder, hva problemet er, og et forslag.
-
-Ikke skriv om specen. Ikke endre kode.
+Bruk en fersk subagent. Ikke fork.
+Mål: Vurder SPEC.md som <persona og hva den ser etter>.
+Les: SPEC.md i rota og koden den peker til. Comprehension leser bare SPEC.md.
+Bestemt: <det du allerede har bestemt, så det ikke flagges på nytt>.
+Svar: Maks 8 funn, viktigst først. Slå sammen like funn. For hvert funn:
+Blocker, Major eller Nit, hvor i specen, problemet og et forslag.
+Ikke endre filer.
 ```
 
 En fork arver samtalen, og da er den ikke lenger en goldfish.
@@ -122,16 +115,21 @@ Start tre ferske subagenter, ikke fork, én per persona:
 zoom-out, comprehension og design critic.
 Bruk hand-offen fra workshop/spec-review.md, med én persona per subagent.
 Comprehension leser bare SPEC.md i rota. De andre leser også koden specen peker til.
-Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
+Bestemt: <skriv det du allerede har bestemt>.
+Vis meg funnene samlet. Ikke rett specen og ikke avgjør noe selv.
+Jeg sier per funn: rett, avvis eller svar.
 ```
 
-1. Start subagentene med prompten over.
+1. Fyll inn «Bestemt», og start subagentene med prompten over.
    En spec peker til begreper og endepunkter, ikke filer.
    Goldfish finner koden selv.
-2. Les funnene.
-   Fiks, avvis med begrunnelse eller svar.
-   Oppdater `SPEC.md`.
+   Copilot: du skal se subagent-kallene i chatten.
+   Ser du dem ikke, skriv: «Start subagentene. Ikke spill rollene selv.»
+2. Les funnene, Blocker og Major først.
+   Si per funn: rett, avvis med én linje, eller svar.
+   Be agenten oppdatere `SPEC.md` etter det du bestemte.
 3. Start en ny runde med nye subagenter.
+   Legg det du avgjorde i runde 1 inn under «Bestemt».
    Stopp ved en ren runde eller etter tre runder.
 4. Les specen en siste gang og godkjenn den selv.
 
@@ -141,7 +139,9 @@ Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
 - Kjør design critic én gang med bare specen, og én gang med koden.
   Hva er forskjellen?
 - Hvilken persona ga mest?
-  Hvilket ga minst?
+  Hvilken ga minst?
+- EGM har fem personas til: structural, style og inventive catalyst for specen, og implementation readiness og codebase details for planen.
+  Prøv én av de tre første.
 - La reviewerne kjøre på en mindre og raskere modell.
   Mister du funn?
 - Installer EGM i Claude Code: `claude plugin marketplace add google/elephant-goldfish-model && claude plugin install egm@egm`.

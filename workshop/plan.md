@@ -1,6 +1,6 @@
 # `PLAN.md`
 
-**Mål:** du lar agenten utforske og planlegge før den bygger, du gir den et mål den kan sjekke selv, og du overleverer planen til en subagent som implementerer.
+**Mål:** du lar agenten utforske og planlegge før den bygger, du gir hvert steg en sjekk agenten kan kjøre selv, og du overleverer planen til en subagent som implementerer.
 
 **Du trenger:** en godkjent `SPEC.md`, se [`SPEC.md`](spec.md) og [spec review](spec-review.md).
 Har du ingen spec, skriv en brief: hva som skal være sant etterpå, hva som ikke skal røres (hvis du vet det, ellers finner du det ut underveis), og en sjekk agenten kan kjøre selv for å vite at det virker.
@@ -15,28 +15,39 @@ Planen sier hvordan: stegene agenten tar, på filnivå.
 Planen er for agenten som implementerer, og du kaster den når jobben er gjort.
 Du legger `PLAN.md` i rota, og git ignorerer den, på samme måte som `SPEC.md`.
 
-## Parallelle slices
+## Slik ser en plan ut
 
-En plan kan deles i slices.
-En slice er en del av jobben som en subagent kan gjøre alene.
-Har slicene ingen felles filer, kan flere subagenter implementere samtidig uten å komme i veien for hverandre.
+Planen deles i steg, maks fem.
+Hvert steg har:
 
-For hver slice skriver planen:
+- filene steget rører
+- stegene inni, med test først
+- en sjekk som gir bestått eller ikke bestått, med kommandoen og hva du forventer å se
 
-- hvilke filer slicen eier
-- stegene, med test først
-- sjekken som viser at slicen virker
+Til slutt har planen en liste over kanter ingen test dekker ennå: det specen antyder, men ingen test sjekker.
+Hver linje der peker på et steg og en test, eller står som bevisst utelatt.
 
-Reglene er enkle:
+Før du godkjenner planen, sjekk at hvert akseptkriterium i specen peker på et steg.
 
-- Ingen fil står i to slices.
-- En liten story trenger bare én slice, og det er greit.
-- Det slicene deler, for eksempel formen på et API-kall, bestemmer planen før noen begynner.
-- En slice som trenger resultatet av en annen, kjører etterpå.
-- Er du usikker, bruk én implementer.
-  Parallelle slices lønner seg bare når filene er adskilte.
+Formatet er en forenklet versjon av `writing-plans` i [obra/superpowers](https://github.com/obra/superpowers).
+Se [examples/PLAN.eksempel.md](../examples/PLAN.eksempel.md), men åpne den først når du har skrevet din egen plan.
 
-Et eksempel i dette repoet: én slice for API-et i `apps/api` og én for frontend i `apps/web`, med kontrakten mellom dem bestemt i planen.
+## Goldfish på planen
+
+Implementation readiness er en EGM-persona for planen, ikke for specen.
+Den spør som en pragmatisk tech lead: kan noen bygge dette uten å ta designvalg selv?
+
+```
+Bruk en fersk subagent. Ikke fork.
+Mål: Vurder PLAN.md som en pragmatisk tech lead. Kan noen bygge hvert steg
+uten å ta designvalg selv? Har hvert akseptkriterium i SPEC.md et steg?
+Les: PLAN.md, SPEC.md og koden planen peker til.
+Svar: Maks 8 funn, viktigst først. Merk hvert funn Blocker, Major eller Nit.
+Ikke endre filer.
+```
+
+Én runde holder i dag.
+Rett Blocker og Major i planen, og gå videre.
 
 ## Hand-off til implementer
 
@@ -44,25 +55,29 @@ Reglene står i [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subage
 For en implementer betyr det i tillegg:
 
 - stien til `SPEC.md` og `PLAN.md`, eller innholdet hvis den jobber i en worktree
-- hvilken slice den eier, og hvilke filer den ikke skal røre
-- at du vil ha tilbake endrede filer og sjekken den kjørte
+- at beslutningene står i specen, og at den ikke skal velge på nytt
+- at den bygger ett steg, kjører sjekken og stopper
+- at du vil ha tilbake endrede filer og resultatet av sjekken
+
+Uten «stopp» bygger den hele planen, og da rekker du ikke lese diffen.
+Neste steg får en ny fersk subagent.
 
 ## Oppgave
 
 **Start**
 
-1. Start en fersk sesjon og gå i plan mode: skriv `/plan` foran prompten, eller trykk `Shift+Tab` til statuslinja viser plan mode.
-   Be agenten lese `SPEC.md`, utforske koden og foreslå en plan: stegene på filnivå, i rekkefølge, med sjekken som viser at hvert steg virker.
-   Ikke godkjenn planen før du faktisk er enig i den.
-2. Be agenten lagre planen som `PLAN.md` i rota.
-3. La en goldfish med persona implementation readiness lese planen før noen bygger, se [personas](spec-review.md#personas).
-   Den spør om en implementer kan bygge uten å ta designvalg selv.
-   Bruk samme hand-off som i spec review, men på `PLAN.md`, og la den lese koden.
-   Rett planen, eller avvis funnene med begrunnelse.
-4. Gi planen til en subagent som implementerer, med en hand-off som over.
-   Første slice bygges med test først.
-   Har planen bare én slice, er det den hele planen.
-5. Kjør `npm run dev` i en egen terminal mens agenten jobber, så du kan se resultatet underveis.
+1. Start en fersk sesjon.
+   Be agenten lese `SPEC.md`, utforske koden og skrive `PLAN.md` i rota, med maks fem steg på filnivå, i rekkefølge, og sjekken for hvert steg.
+   Skriv «Ikke endre kode ennå».
+   Sjekk med `git status` at ingen kode er endret.
+   Copilot i VS Code kan endre filer selv om du ber den la være, så bruk Plan-agenten der: skriv `/plan` eller velg Plan i agent-velgeren.
+2. La en goldfish lese planen før noen bygger, med prompten i [goldfish på planen](#goldfish-på-planen).
+3. Rett Blocker og Major i planen, eller avvis dem med én linje.
+   Godkjenn planen når du faktisk er enig i den.
+4. Gi steg 1 til en fersk subagent, med en hand-off som over.
+   Steg 1 bygges med test først.
+   Les diffen når den er ferdig.
+5. Når et steg skal bevises mot kjørende system, kjør `npm run dev` i en egen terminal.
 
 Hvor mye du styrer underveis, er opp til deg.
 Det kommer til å variere, og det er noe av det vi snakker om i recap.
@@ -77,29 +92,25 @@ Det kommer til å variere, og det er noe av det vi snakker om i recap.
   Test først, rød før grønn, og agenten endrer ikke testen for å bestå.
   Bevis mot kjørende system, med Playwright eller kall mot API-et.
   Grønne tester er ikke nok.
-- Ser du filer som står i to slices?
-  Flytt dem eller slå slicene sammen.
+- Frontend har ingen tester.
+  Der er sjekken lint og build, og beviset er i nettleseren.
 - Hva manglet i specen, og hva oppdaget du først i planleggingen?
   Rett specen.
 
 **Ferdig tidlig**
 
 - Hjelp sidemann.
-- Kjør samme spec rett i plan mode i en ny fersk sesjon.
+- Skriv samme plan i plan mode i en ny fersk sesjon: `Shift+Tab` i Claude Code og Copilot CLI, Plan-agenten i VS Code.
   Legg planene side om side.
   Hva ble annerledes?
-- Kjør samme spec uten plan mode i en ny sesjon.
-  Hva ble annerledes?
-- Del planen i to slices med adskilte filer, og la to subagenter implementere hver sin.
-- Ta neste steg i manual-modus og i auto-modus.
-  Hvor mange ganger måtte du svare?
 - Kjør `/context` etter utforskningen.
   Hvor mye kostet det å lese seg opp?
+  I VS Code ser du konteksten i chat-feltet.
 
-**Ferdig når:** en goldfish har lest `PLAN.md`, hele planen bygger, eller første slice hvis planen har flere, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
+**Ferdig når:** en goldfish har lest `PLAN.md`, steg 1 er bygget, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
 
 **Recap:**
 
 1. Hva gjorde agenten som du ikke forutså?
 2. Hva måtte du forklare som agenten burde visst?
-3. Hva manglet i specen som du oppdaget først i planen?
+3. Hvilket steg var vanskeligst å gi en sjekk?
