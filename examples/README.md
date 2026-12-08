@@ -12,6 +12,7 @@ Ditt resultat kan være like godt selv om det ser annerledes ut.
 | [AGENTS.eksempel.md](AGENTS.eksempel.md) | [`AGENTS.md`](../workshop/agents.md) | Sammenlign med det du kuttet fra `/init` |
 | [SPEC.eksempel.md](SPEC.eksempel.md) | [`SPEC.md`](../workshop/spec.md) | Se hvordan akseptkriterier kan sjekkes |
 | [PLAN.eksempel.md](PLAN.eksempel.md) | [`PLAN.md`](../workshop/plan.md) | Se steg med test først og en sjekk for hvert |
+| [skill-goldfish.eksempel.md](skill-goldfish.eksempel.md) | [Spec review](../workshop/spec-review.md) | Kopier til `.claude/skills/goldfish/SKILL.md`. Brukes også på planen og koden |
 | [reviewer.eksempel.md](reviewer.eksempel.md) | [`SUBAGENTS.md`](../workshop/subagents.md) | Kopier til `.claude/agents/reviewer-akseptkriterier.md` |
 | [skill-pr-beskrivelse.eksempel.md](skill-pr-beskrivelse.eksempel.md) | [`SKILL.md`](../workshop/skill.md) | Kopier til `.claude/skills/pr-beskrivelse/SKILL.md` |
 

@@ -51,7 +51,9 @@ Du kan gjøre formatet til en skill, se [`SKILL.md`](skill.md).
 **Start**
 
 Be hovedagenten starte subagenter som reviewer endringene dine i fersk kontekst, én per review-profil, før du lager PR.
-Skriv hand-offen selv, se [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
+Har du laget `/goldfish` i [spec review](spec-review.md), holder det med `/goldfish kodeendringene`.
+Den bruker korrekthet, sikkerhet og konvensjoner hvis du ikke velger noe annet.
+Ellers skriver du hand-offen selv, se [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
 Ta med review-profilen og diffen den skal se på.
 
 Bestem per funn: rett, avvis med én linje, eller svar.

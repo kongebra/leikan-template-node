@@ -66,18 +66,21 @@ Neste steg får en ny fersk subagent.
 
 **Start**
 
-1. Start en fersk sesjon.
+1. Lag en branch for storyen: `git switch -c story-<nr>`.
+   Uten den er diffen mot `main` tom i code review, og det blir ingen PR.
+2. Start en fersk sesjon.
    Be agenten lese `SPEC.md`, utforske koden og skrive `PLAN.md` i rota, med maks fem steg på filnivå, i rekkefølge, og sjekken for hvert steg.
    Skriv «Ikke endre kode ennå».
    Sjekk med `git status` at ingen kode er endret.
    Copilot i VS Code kan endre filer selv om du ber den la være, så bruk Plan-agenten der: skriv `/plan` eller velg Plan i agent-velgeren.
-2. La en goldfish lese planen før noen bygger, med prompten i [goldfish på planen](#goldfish-på-planen).
-3. Rett Blocker og Major i planen, eller avvis dem med én linje.
+3. La en goldfish lese planen før noen bygger, med prompten i [goldfish på planen](#goldfish-på-planen).
+   Har du laget `/goldfish` i spec review, holder det med `/goldfish PLAN.md`.
+4. Rett Blocker og Major i planen, eller avvis dem med én linje.
    Godkjenn planen når du faktisk er enig i den.
-4. Gi steg 1 til en fersk subagent, med en hand-off som over.
+5. Gi steg 1 til en fersk subagent, med en hand-off som over.
    Steg 1 bygges med test først.
    Les diffen når den er ferdig.
-5. Når et steg skal bevises mot kjørende system, kjør `npm run dev` i en egen terminal.
+6. Når et steg skal bevises mot kjørende system, kjør `npm run dev` i en egen terminal.
 
 Hvor mye du styrer underveis, er opp til deg.
 Det kommer til å variere, og det er noe av det vi snakker om i recap.
@@ -107,7 +110,7 @@ Det kommer til å variere, og det er noe av det vi snakker om i recap.
   Hvor mye kostet det å lese seg opp?
   I VS Code ser du konteksten i chat-feltet.
 
-**Ferdig når:** en goldfish har lest `PLAN.md`, steg 1 er bygget, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
+**Ferdig når:** du er på en egen branch, en goldfish har lest `PLAN.md`, steg 1 er bygget, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
 
 **Recap:**
 

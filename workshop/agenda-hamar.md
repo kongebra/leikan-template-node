@@ -64,9 +64,9 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 |---|---|---|---|
 | 1 | [`AGENTS.md`](agents.md) | To og to: kjør `/init`, commit fila urørt som `AGENTS.md`, og velg en story. Spør agenten hva den lette lengst etter og hva den gjettet på, og rett fila etter det. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet, og du kan peke på to linjer som svarer på det agenten lette etter eller gjettet på. |
 | 2 | [`SPEC.md`](spec.md) | To og to: la agenten intervjue deg om storyen, med sidemannen som produkteier, og skriv `SPEC.md`. | Du kan peke på to valg fra intervjuet og si hvorfor du valgte dem, og specen har ingen implementasjonssteg. |
-| 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
-| 4 | [`PLAN.md`](plan.md) | Be agenten skrive `PLAN.md` fra specen uten å endre kode, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første steg er bygget, og sjekken fra planen er kjørt. |
-| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, og lag en draft-PR med PR-formatet. | Funnene er fulgt opp, og draft-PR-en har kriteriene med bevis. |
+| 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, gjør prompten om til skillen `/goldfish`, og kjør runde 2 med den. Maks tre runder. | Runde 2 er kjørt med `/goldfish`, alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
+| 4 | [`PLAN.md`](plan.md) | Lag en branch, be agenten skrive `PLAN.md` fra specen uten å endre kode, kjør `/goldfish PLAN.md`, og gi planen til en subagent som implementerer. | Du er på en egen branch, en goldfish har lest `PLAN.md`, første steg er bygget, og sjekken fra planen er kjørt. |
+| 5 | [Code review og PR](subagents.md) | Kjør `/goldfish kodeendringene`, rett funnene, og lag en draft-PR med PR-formatet. | Funnene er fulgt opp, og draft-PR-en har kriteriene med bevis. |
 
 ### Spec og plan er to steg
 
@@ -134,12 +134,12 @@ De er korte tips, og du tar dem på egen hånd.
   Den passer som en ekstra review-profil før PR.
   Les skillen og lisensen før du installerer den.
 
-## Hva du øver på i morgen
+## Hva du skal sitte igjen med
 
-1. Gjøre oppgaven klar: du eier målet, agenten finner veien.
-2. Bruke subagenter som ekstra hender og ferske øyne.
-3. Fange feilen i specen, før den blir kode.
-4. Jobbe spec-drevet, med eller uten plugins: EGM, superpowers, mattpocock/skills eller et eget oppsett.
+1. Kunne jobbe spec-drevet, fra story til PR.
+2. Fange feil i specen før koding, og i koden før PR.
+3. Bruke ferske subagenter til review og bygging.
+4. Kjenne verktøyene som tar det videre. Mønsteret er det viktigste.
 
 ## En setning fra hver
 

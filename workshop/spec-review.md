@@ -120,7 +120,7 @@ Vis meg funnene samlet. Ikke rett specen og ikke avgjør noe selv.
 Jeg sier per funn: rett, avvis eller svar.
 ```
 
-1. Fyll inn «Bestemt», og start subagentene med prompten over.
+1. Runde 1: fyll inn «Bestemt», og start subagentene med prompten over.
    En spec peker til begreper og endepunkter, ikke filer.
    Goldfish finner koden selv.
    Copilot: du skal se subagent-kallene i chatten.
@@ -128,13 +128,32 @@ Jeg sier per funn: rett, avvis eller svar.
 2. Les funnene, Blocker og Major først.
    Si per funn: rett, avvis med én linje, eller svar.
    Be agenten oppdatere `SPEC.md` etter det du bestemte.
-3. Start en ny runde med nye subagenter.
+3. Gjør prompten om til en skill, så du slipper å skrive den igjen:
+
+   ```
+   Gjør prompten jeg brukte i runde 1 om til en skill i .claude/skills/goldfish/SKILL.md.
+   Hva som skal vurderes, og hvilke personas, skal være input.
+   Standard er de tre personaene for spec.
+   ```
+
+   Les skillen før du bruker den.
+   Står du fast, kopier [examples/skill-goldfish.eksempel.md](../examples/skill-goldfish.eksempel.md) til `.claude/skills/goldfish/SKILL.md` og fjern kommentaren øverst.
+   Copilot leser også `.claude/skills/`.
+4. Runde 2: kjør `/goldfish SPEC.md`.
    Legg det du avgjorde i runde 1 inn under «Bestemt».
    Stopp ved en ren runde eller etter tre runder.
-4. Les specen en siste gang og godkjenn den selv.
+5. Les specen en siste gang og godkjenn den selv.
+
+Skillen bruker du igjen på planen i [`PLAN.md`](plan.md) og på koden i [code review](subagents.md).
 
 **Utforsk**
 
+- Prøv skillen på flere måter:
+  - `/goldfish SPEC.md, bare design critic`, hvis kvoten din er liten.
+  - `/goldfish SPEC.md til ingen Blocker eller Major står igjen`.
+  - `/goldfish SPEC.md til to rene runder på rad`, som er EGMs regel.
+  - Skriv «review specen» uten å nevne skillen.
+    Hentet agenten den?
 - Hvilket funn ville elephanten aldri funnet selv?
 - Kjør design critic én gang med bare specen, og én gang med koden.
   Hva er forskjellen?
@@ -160,10 +179,10 @@ Jeg sier per funn: rett, avvis eller svar.
 - Kjør runder etter EGMs strengere regler: to rene runder på rad, maks fem runder.
   Hva koster det ekstra?
 
-**Ferdig når:** minst én runde er kjørt, alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen selv.
+**Ferdig når:** runde 2 er kjørt med `/goldfish`, alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen selv.
 
 **Recap:**
 
 1. Hva fant goldfish som du ikke så selv?
 2. Hvilke funn avviste du, og hvorfor?
-3. Hvilken persona ga mest?
+3. Hva måtte endres for å gjøre prompten om til en skill?
