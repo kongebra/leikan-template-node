@@ -88,15 +88,17 @@ Hver har sin egen story, og sidemannen er produkteieren din.
 
    ```text
    Les storyen under og koden den treffer.
-   Intervju meg til du kan skrive specen, ett spørsmål om gangen.
-   Bruk 1-3-1: ett problem, tre alternativer, én anbefaling.
-   Fakta finner du selv. Beslutningene er mine.
+   Grill meg grundig til vi har en felles forståelse.
+   Det du finner i koden, bruker du. Bekreft med meg.
+   Ett spørsmål om gangen, med din anbefaling.
    Ikke skriv noe før jeg sier fra.
    ```
 
-   1-3-1 er en kjent ledelsesteknikk: ett problem, tre løsninger, én anbefaling.
+   Dette kalles ofte *grilling*: agenten drar informasjonen ut av deg.
    Det er lettere å velge mellom forslag enn å finne opp et svar i et domene du ikke kjenner.
    Velger du anbefalingen, vit hvorfor.
+   Det du ikke vet, får ingen prompt ut av deg. Noter spørsmålet, og ta det med PO, TL eller teamet.
+   Vil du ha flere valg per spørsmål, legg til «Bruk 1-3-1: ett problem, tre alternativer, én anbefaling».
 
 2. Vet du ikke svaret, kan sidemann eller fasilitator svare som produkteier.
    Hen leser storyen din og svarer ut fra den, med en grunn.
