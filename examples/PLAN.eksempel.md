@@ -10,6 +10,14 @@ Planen er for agenten som implementerer, og kastes når jobben er gjort.
 - `GET /api/v1/persons/{id}/deletion-impact` gir `200` med `gameCount` og `tournaments` (`tournamentId`, `name`, `points`), og `404` hvis personen ikke finnes.
 - `DELETE /api/v1/persons/{id}` gir `204` når personen ikke er i noe spill, `409` med `title: "Person.HasHistory"` når personen er i minst ett spill, og `404` som i dag.
 
+## Felles regler
+
+Implementeren får bare planen, så reglene som gjelder alle steg står her.
+
+- Branch `story-9`. Commit etter hvert steg.
+- Rask sjekk: `npm test -w apps/api`. Før PR: `npm run lint`, `npm run typecheck`, `npm test` og `npm run build`.
+- Ikke endre en test for å få den grønn.
+
 ## Steg 1: Blokker sletting med historikk
 
 **Filer:** `apps/api/src/features/persons/use-cases.ts`, `apps/api/tests/features/persons/person-use-cases.test.ts`
@@ -21,6 +29,7 @@ Planen er for agenten som implementerer, og kastes når jobben er gjort.
 - [ ] Legg til feilen `Person.HasHistory` som en konflikt, og sjekk alle seks listene på spillet i slettingen.
 - [ ] Kjør samme kommando.
   Forventet: grønn.
+- [ ] **Stoppunkt:** vis diffen og testresultatet, og vent på godkjenning før steg 2.
 
 ## Steg 2: Vis hva personen er med i
 

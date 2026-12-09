@@ -17,12 +17,18 @@ Du legger `PLAN.md` i rota, og git ignorerer den, på samme måte som `SPEC.md`.
 
 ## Slik ser en plan ut
 
+Øverst står felles regler: branch, kommandoen for rask sjekk og full sjekk før PR, og konvensjoner som gjelder alle steg.
+En fersk implementer får bare planen, så det som ikke står der, må den gjette.
+
 Planen deles i steg, maks fem.
 Hvert steg har:
 
 - filene steget rører
 - stegene inni, med test først
 - en sjekk som gir bestått eller ikke bestått, med kommandoen og hva du forventer å se
+
+Legg inn et stoppunkt der du vil se resultatet før agenten går videre, for eksempel etter steg 1 eller når en måling skal bekrefte at du har rett.
+Viser den ikke det du ventet, stopper planen, og du bestemmer hva som skjer.
 
 Til slutt har planen en liste over kanter ingen test dekker ennå: det specen antyder, men ingen test sjekker.
 Hver linje der peker på et steg og en test, eller står som bevisst utelatt.
