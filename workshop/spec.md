@@ -40,18 +40,24 @@ Det nye er at det er agenten som spør.
 ## Spec
 
 `SPEC.md` skrives for en reviewer som ikke var med i intervjuet.
-Den skal ha:
+Det finnes ingen fasit på seksjoner, men en spec kan ha:
 
-- **Bakgrunn:** hva storyen gjelder, og hvorfor den finnes.
-- **Akseptkriterier:** hva som skal være sant etterpå.
+- **Hvorfor (bakgrunn):** hva storyen gjelder, og hvorfor den finnes.
+- **Mål og ikke-mål:** hva som skal skje, og hva vi bevisst ikke gjør.
+- **Akseptkriterier eller bevis:** hva som skal være sant etterpå.
   Hvert kriterium skal kunne sjekkes.
-- **Ikke-mål:** hva vi bevisst ikke gjør.
+  Målene kan være overordnede hvis en bevis-seksjon gjør dem sjekkbare, for eksempel tester som feiler før endringen og passerer etter.
+- **Alternativer:** veiene du vurderte, og hvorfor du valgte én.
 - **Åpne spørsmål:** det du ikke vet ennå.
+
+En liten endring trenger noen linjer per seksjon. En stor trenger mer.
 
 Den skal ikke ha implementasjonssteg.
 Det klienten ser, er spec: statuskode, feilmelding, skjermtekst, synlig etikett og tastaturoppførsel.
 Hvordan det bygges, er plan: klasser, filer, validatorer, indekser, aria-attributter, biblioteker og migreringer.
 Et akseptkriterium kan sjekkes når en annen kan svare ja eller nei ved å kjøre en kommando, kjøre en test eller klikke seg gjennom.
+Se etter uklare ord som *trygt*, *raskt*, *riktig*, *enkelt*, *håndtere* og *bør*.
+Skriv dem om til «når …, så …»: når noe skjer, så ser vi noe du kan observere, som en statuskode, en tekst på skjermen, et tall eller en tast.
 
 | Kan ikke sjekkes | Kan sjekkes |
 |---|---|
@@ -105,7 +111,7 @@ Hver har sin egen story, og sidemannen er produkteieren din.
    Ingen får svare «du bestemmer» eller bare «ta anbefalt».
    Vet ingen av dere svaret, skriv beste gjetning som et åpent spørsmål, for eksempel «Antar innlogget admin».
    Stopp etter 5-8 spørsmål, eller når du har svar på det som betyr noe.
-3. Be agenten skrive specen fra svarene til `SPEC.md` (eller `SPEC-<nr>.md`), med bakgrunn, akseptkriterier, ikke-mål og åpne spørsmål.
+3. Be agenten skrive specen fra svarene til `SPEC.md` (eller `SPEC-<nr>.md`), med hvorfor, mål og ikke-mål, akseptkriterier, alternativer og åpne spørsmål.
    Be den merke hver antagelse med `[ANTATT]`, og liste dem under åpne spørsmål.
 4. Les specen som en reviewer.
    Det klienten ser, er spec. Hvordan det bygges, er plan.
